@@ -4,6 +4,26 @@
 
 本地目录 `backend/` 源自小组已有的 Go/Gin 后端提交 `fc494fff04a37d9e4b3a781350f56954bcd793dc`，保留上游 MIT 许可。课程版补充了面试会话归属校验，以及尚未生成报告时的 404 响应。`frontend/` 是独立的 Vue 3、TypeScript 和 Vite 前端。[上游基线](https://github.com/ElvisLin101/ai-meeting/tree/fc494fff04a37d9e4b3a781350f56954bcd793dc)
 
+## 界面预览
+
+以下截图使用本地演示数据，展示桌面端和移动端布局。
+
+### 练习桌
+
+![练习桌与面试统计](界面预览/desk.png)
+
+### 历史练习
+
+![历史练习页面](界面预览/history.png)
+
+### 面试笔记
+
+![面试笔记弹窗](界面预览/modal.png)
+
+### 移动端
+
+<img src="界面预览/mobile.png" alt="移动端练习桌" width="320">
+
 ## 本地启动
 
 准备 Docker Desktop、Docker Compose、Node.js 22.12+ 或 24、npm 和 OpenSSL。首次构建需要下载 npm、Go 和容器依赖。
