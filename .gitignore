@@ -1,0 +1,25 @@
+.DS_Store
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+backend/config/config.yaml
+backend/uploads/
+backend/sandbox/
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local course materials and personal operating notes
+/前期分析/
+/大作业要求/
+/课程交付/
+/标准文档模版/
+/*导论课程作业.zip
+/人工运行项目并打开网页.txt
+/人工运行项目打开网页.txt

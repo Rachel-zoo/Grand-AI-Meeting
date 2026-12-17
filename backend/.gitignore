@@ -1,0 +1,28 @@
+# Go build outputs
+ai-meeting
+sfprobe
+/sfcluster
+*.exe
+*.test
+*.out
+coverage.out
+
+# Build and temp directories
+bin/
+dist/
+tmp/
+
+# Local environment and secrets
+.env
+.env.*
+*.local.yaml
+config/*.local.yaml
+config/config.yaml
+uploads/
+sandbox/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+.zcode/

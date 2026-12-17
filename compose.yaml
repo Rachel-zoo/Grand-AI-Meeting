@@ -1,0 +1,43 @@
+services:
+  app:
+    build: ./backend
+    ports:
+      - "127.0.0.1:${AI_MEETING_PORT:-8080}:8080"
+    environment:
+      AI_DEEPSEEK_API_KEY: ${AI_DEEPSEEK_API_KEY:-}
+      AI_DEEPSEEK_ENDPOINT: ${AI_DEEPSEEK_ENDPOINT:-https://api.deepseek.com/chat/completions}
+      DATABASE_PASSWORD: ${AI_MEETING_MYSQL_PASSWORD:-local-ai-meeting}
+    volumes:
+      - ./backend/config/config.yaml:/app/config/config.yaml:ro
+      - uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${AI_MEETING_MYSQL_PASSWORD:-local-ai-meeting}
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: ai_meeting
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" ai_meeting -e 'SELECT 1' >/dev/null"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+    volumes:
+      - mysql:/var/lib/mysql
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - redis:/data
+volumes:
+  mysql:
+  redis:
+  uploads:
